@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all client reads and writes by default.
+    // The storefront operates as a fast, zero-config static landing page.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
